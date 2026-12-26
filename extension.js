@@ -101,6 +101,12 @@ export default class MaximizeWorkspaceHistory extends Extension {
         if (!win || win.window_type !== Meta.WindowType.NORMAL) {
             return;
         }
+
+        // Desktop Icons NG (DING) draws the desktop with maximized windows. Moving them
+        // to another workspace makes DING miss them and restart itself in a loop.
+        if ([win.get_wm_class(), win.get_gtk_application_id()].some(id => id?.startsWith('com.rastersoft.ding'))) {
+            return;
+        }
         
         const display = win.get_display();
         if (!display) return;
